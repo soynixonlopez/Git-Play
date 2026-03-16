@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GIT QUEST: Build the Project</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Fuente estilo terminal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="game-container">
+    <!-- ========== SECCIÓN SUPERIOR: Título, XP, Nivel ========== -->
+    <header class="top-bar">
+      <h1 class="game-title">
+        <span class="title-icon">⚡</span>
+        GIT QUEST: Build the Project
+      </h1>
+      <div class="progress-section">
+        <div class="level-badge">
+          <span class="level-label">Nivel</span>
+          <span id="level-display" class="level-number">1</span>
+        </div>
+        <div class="xp-container">
+          <span class="xp-label">XP</span>
+          <div class="xp-bar-wrapper">
+            <div id="xp-bar" class="xp-bar" style="width: 0%"></div>
+          </div>
+          <span id="xp-text" class="xp-value">0 / 100</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========== CONTENIDO PRINCIPAL: Misiones + Mascota ========== -->
+    <main class="main-content">
+      <!-- Panel izquierdo: Instrucciones de misión -->
+      <aside class="mission-panel glass-panel">
+        <h2 class="panel-title">📋 Misión</h2>
+        <p id="mission-text" class="mission-text">
+          Inicializa el repositorio del proyecto.
+        </p>
+        <div class="mission-hint-area">
+          <button id="hint-btn" class="btn btn-hint" type="button">💡 Pista</button>
+          <button id="restart-btn" class="btn btn-restart" type="button">🔄 Reiniciar nivel</button>
+        </div>
+        <div id="explanation-box" class="explanation-box hidden">
+          <h3>¿Qué hace este comando?</h3>
+          <p id="explanation-text"></p>
+        </div>
+      </aside>
+
+      <!-- Panel derecho: Área del GitBot -->
+      <section class="mascot-panel glass-panel">
+        <h2 class="panel-title">GitBot</h2>
+        <div id="mascot-container" class="mascot-container">
+          <!-- GitBot se renderiza aquí por JavaScript según el nivel -->
+          <div id="gitbot-stage" class="gitbot-stage"></div>
+        </div>
+        <p id="mascot-caption" class="mascot-caption">GitBot está listo para aprender Git contigo.</p>
+      </section>
+    </main>
+
+    <!-- ========== TERMINAL INTERACTIVA (abajo) ========== -->
+    <footer class="terminal-section">
+      <div class="terminal-header">
+        <span class="terminal-dot red"></span>
+        <span class="terminal-dot yellow"></span>
+        <span class="terminal-dot green"></span>
+        <span class="terminal-title">Terminal — git-quest</span>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-output">
+          <div id="terminal-lines"></div>
+          <div class="terminal-input-line">
+            <span class="terminal-prompt">git-quest $</span>
+            <div class="input-wrapper">
+              <input
+                id="terminal-input"
+                type="text"
+                class="terminal-input"
+                placeholder="Escribe un comando git..."
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <span id="terminal-cursor" class="terminal-cursor">|</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Overlay de nivel completado -->
+  <div id="level-complete-overlay" class="overlay hidden">
+    <div class="overlay-content glass-panel">
+      <div class="success-icon">✓</div>
+      <h2>¡Nivel completado!</h2>
+      <p id="level-complete-message"></p>
+      <p class="xp-earned">+<span id="xp-earned">25</span> XP</p>
+      <button id="next-level-btn" class="btn btn-primary">Siguiente nivel</button>
+    </div>
+  </div>
+
+  <!-- Overlay de juego completado -->
+  <div id="game-complete-overlay" class="overlay hidden">
+    <div class="overlay-content glass-panel">
+      <div class="success-icon large">🏆</div>
+      <h2>¡Has completado GIT QUEST!</h2>
+      <p>GitBot es ahora un ingeniero maestro de Git. ¡Felicidades!</p>
+      <button id="play-again-btn" class="btn btn-primary">Jugar de nuevo</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
